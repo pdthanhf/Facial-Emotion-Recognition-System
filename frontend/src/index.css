@@ -1,0 +1,152 @@
+/* ── Tailwind ── */
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* ── Fonts ── */
+  --font-orbitron: 'Orbitron', monospace;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* ── Neon colors ── */
+  --color-neon-cyan:  #00f5ff;
+  --color-neon-gold:  #ffd60a;
+  --color-neon-green: #06ffa5;
+  --color-neon-red:   #ff006e;
+
+  /* ── Custom shadows ── */
+  --shadow-neon-cyan:  0 0 20px rgba(0,245,255,0.4);
+  --shadow-neon-green: 0 0 8px #06ffa5;
+  --shadow-neon-gold:  0 0 8px #ffd60a;
+  --shadow-neon-red:   0 0 8px #ff6b6b;
+
+  /* ── Animations ── */
+  --animate-scanline:     scanline 4s linear infinite;
+  --animate-flicker:      flicker 8s infinite;
+  --animate-glow-border:  glow-border 3s ease-in-out infinite;
+  --animate-slide-in:     slide-in 0.3s ease forwards;
+  --animate-blink-dot:    blink-dot 1.2s infinite;
+  --animate-dash-pulse:   dash-pulse 1.8s infinite;
+  --animate-toast-in:     toast-in 0.25s ease forwards;
+  --animate-overlay-in:   overlay-in 0.2s ease;
+  --animate-modal-in:     modal-in 0.25s ease;
+  --animate-dish-row-in:  dish-row-in 0.25s ease forwards;
+  --animate-empty-float:  empty-float 3s ease-in-out infinite;
+}
+
+/* ── Keyframes ── */
+@keyframes scanline {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+@keyframes flicker {
+  0%,100% { opacity: 1; }
+  92%     { opacity: 1; }
+  93%     { opacity: 0.8; }
+  94%     { opacity: 1; }
+  96%     { opacity: 0.9; }
+}
+@keyframes glow-border {
+  0%,100% { border-color: rgba(0,245,255,0.3); }
+  50%     { border-color: rgba(0,245,255,0.7); }
+}
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes blink-dot {
+  0%,100% { opacity: 1; }
+  50%     { opacity: 0.2; }
+}
+@keyframes dash-pulse {
+  0%,100% { opacity: 1; }
+  50%     { opacity: 0.3; }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(-12px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes modal-in {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes dish-row-in {
+  from { opacity: 0; transform: translateX(-6px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes empty-float {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-8px); }
+}
+
+/* ── Theme variables ── */
+:root {
+  --bg-main:      rgba(5, 10, 18, 0.97);
+  --bg-page:      #050a12;
+  --bg-panel:     rgba(8, 18, 28, 0.92);
+  --bg-card:      rgba(255, 255, 255, 0.03);
+  --border-dim:   rgba(0, 245, 255, 0.1);
+  --border-panel: rgba(0, 245, 255, 0.15);
+  --text-dim:     rgba(0, 245, 255, 0.5);
+  --text-soft:    rgba(160, 220, 240, 0.6);
+  --text-main:    #e0f7ff;
+}
+
+:root:not(.dark) {
+  --bg-main:      rgba(235, 242, 255, 0.97);
+  --bg-page:      #dde8f5;
+  --bg-panel:     rgba(255, 255, 255, 0.95);
+  --bg-card:      rgba(0, 100, 160, 0.06);
+  --border-dim:   rgba(0, 120, 180, 0.2);
+  --border-panel: rgba(0, 120, 180, 0.25);
+  --text-dim:     #2a7aa8;
+  --text-soft:    #1e5f8a;
+  --text-main:    #0f172a;
+}
+
+/* ── Light mode overrides ── */
+:root:not(.dark) {
+  /* Chữ cyan → xanh đậm */
+  --color-neon-cyan: #0077aa;
+}
+
+/* Tailwind class overrides cho light mode */
+html:not(.dark) .text-cyan-400,
+html:not(.dark) .text-neon-cyan {
+  color: #0077aa !important;
+}
+
+html:not(.dark) .text-cyan-200\/70 {
+  color: #1a6fa0 !important;
+}
+
+html:not(.dark) .text-emerald-300\/70 {
+  color: #065f46 !important;
+}
+
+html:not(.dark) .text-cyan-400\/40 {
+  color: #0077aa66 !important;
+}
+
+html:not(.dark) .border-cyan-400\/10 {
+  border-color: rgba(0, 120, 180, 0.2) !important;
+}
+
+html:not(.dark) .border-cyan-400\/30 {
+  border-color: rgba(0, 120, 180, 0.4) !important;
+}
+
+html:not(.dark) .hover\:border-cyan-400:hover {
+  border-color: #0077aa !important;
+}
+
+html:not(.dark) .shadow-\[0_0_8px_\#00f5ff\] {
+  box-shadow: 0 0 8px rgba(0, 120, 180, 0.4) !important;
+}
+
+html:not(.dark) .drop-shadow-\[0_0_16px_rgba\(0\2c 245\2c 255\2c 0\.5\)\] {
+  filter: drop-shadow(0 0 10px rgba(0, 120, 180, 0.4)) !important;
+}

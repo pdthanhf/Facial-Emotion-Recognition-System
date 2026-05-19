@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+motor
+cloudinary
+python-dotenv
+opencv-python
+tensorflow
+numpy

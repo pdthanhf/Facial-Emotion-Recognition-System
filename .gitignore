@@ -1,0 +1,62 @@
+# ====================================================================
+# 1. FRONTEND (Cấu hình chuẩn từ file của bạn + Tối ưu cho React/Vite)
+# ====================================================================
+node_modules/
+frontend/node_modules/
+.pnp
+.pnp.js
+
+# Thư mục kiểm thử và các file log lỗi
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Thư mục chứa sản phẩm sau khi build (chạy production)
+dist/
+frontend/dist/
+build/
+
+# ====================================================================
+# 2. BACKEND & AI (Cấu hình cho Python, FastAPI và Mô hình học sâu)
+# ====================================================================
+# Môi trường ảo Python (Tuyệt đối không đưa lên vì nặng và tùy thuộc vào máy)
+.venv/
+venv/
+env/
+
+# Các file cache biên dịch của Python
+__pycache__/
+backend/__pycache__/
+*.py[cod]
+*$py.class
+
+# Các file trọng số/Mô hình AI (GitHub giới hạn file dưới 100MB, file .h5 sẽ bị lỗi)
+*.h5
+*.pkl
+*.pth
+backend/best_cnn_model.h5
+backend/best_mobilenet.h5
+
+# Thư mục dữ liệu và file nén Dataset (Tránh làm tràn dung lượng Git)
+My_Retrain_Dataset/
+My_Retrain_Dataset.zip
+
+# ====================================================================
+# 3. BẢO MẬT & HỆ THỐNG (Chặn lộ thông tin cấu hình, mật khẩu, API)
+# ====================================================================
+# Tất cả các file .env chứa thông tin nhạy cảm (Mật khẩu DB, Secret Key)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+backend/.env
+frontend/.env
+*.env
+
+# Cấu hình riêng của VS Code và Hệ điều hành máy tính
+.vscode/
+.DS_Store
+Thumbs.db
